@@ -8,32 +8,16 @@ import ru.yandex.practicum.contacts.model.ContactType;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class MainUiState {
+class MainUiState {
 
-    public boolean searchVisibility = false;
-    public boolean resetSearchButtonVisibility = false;
+    static class Actions {
 
-    public Actions actions = new Actions();
-    public MenuBadges menuBadges = new MenuBadges();
-
-    @NonNull
-    public MainUiState copy() {
-        final MainUiState copy = new MainUiState();
-        copy.searchVisibility = searchVisibility;
-        copy.resetSearchButtonVisibility = resetSearchButtonVisibility;
-        copy.actions = actions.copy();
-        copy.menuBadges = menuBadges.copy();
-        return copy;
-    }
-
-    public static class Actions {
-
-        public Action<Boolean> finishActivity = new Action<>(false);
-        public Action<String> showSortTypeDialog = new Action<>(null);
-        public Action<Set<ContactType>> showFilterContactTypeDialog = new Action<>(Collections.emptySet());
+        Action<Boolean> finishActivity = new Action<>(false);
+        Action<String> showSortTypeDialog = new Action<>(null);
+        Action<Set<ContactType>> showFilterContactTypeDialog = new Action<>(Collections.emptySet());
 
         @NonNull
-        public Actions copy() {
+        Actions copy() {
             final Actions copy = new Actions();
             copy.finishActivity = new Action<>(finishActivity.data);
             copy.showSortTypeDialog = new Action<>(showSortTypeDialog.data);
@@ -41,33 +25,33 @@ public class MainUiState {
             return copy;
         }
 
-        public void clear() {
+        void clear() {
             finishActivity.data = false;
             showSortTypeDialog.data = null;
             showFilterContactTypeDialog.data = Collections.emptySet();
         }
     }
 
-    public static class Action<T> {
+    static class Action<T> {
 
         @Nullable
-        public T data;
+        T data;
 
-        public Action(@Nullable T value) {
+        Action(@Nullable T value) {
             this.data = value;
         }
     }
 
-    public static class MenuBadges {
+    static class MenuBadges {
 
         @Nullable
-        public MenuBadge sort = null;
+        MenuBadge sort = null;
         @Nullable
-        public MenuBadge filter = null;
+        MenuBadge filter = null;
         @Nullable
-        public MenuBadge search = null;
+        MenuBadge search = null;
 
-        public MenuBadges copy() {
+        MenuBadges copy() {
             final MenuBadges copy = new MenuBadges();
             copy.sort = sort == null ? null : new MenuBadge(sort.value);
             copy.filter = filter == null ? null : new MenuBadge(filter.value);
@@ -76,12 +60,52 @@ public class MainUiState {
         }
     }
 
-    public static class MenuBadge {
+    static class MenuBadge {
 
-        public int value;
+        int value;
 
-        public MenuBadge(int value) {
+        MenuBadge(int value) {
             this.value = value;
         }
+    }
+
+    private boolean searchVisibility = false;
+    private boolean resetSearchButtonVisibility = false;
+
+    private Actions actions = new Actions();
+    private MenuBadges menuBadges = new MenuBadges();
+
+    @NonNull
+    MainUiState copy() {
+        final MainUiState copy = new MainUiState();
+        copy.searchVisibility = searchVisibility;
+        copy.resetSearchButtonVisibility = resetSearchButtonVisibility;
+        copy.actions = actions.copy();
+        copy.menuBadges = menuBadges.copy();
+        return copy;
+    }
+
+    boolean searchVisibility() {
+        return searchVisibility;
+    }
+
+    void setSearchVisibility(boolean searchVisibility) {
+        this.searchVisibility = searchVisibility;
+    }
+
+    boolean resetSearchButtonVisibility() {
+        return resetSearchButtonVisibility;
+    }
+
+    void setResetSearchButtonVisibility(boolean resetSearchButtonVisibility) {
+        this.resetSearchButtonVisibility = resetSearchButtonVisibility;
+    }
+
+    Actions actions() {
+        return actions;
+    }
+
+    MenuBadges menuBadges() {
+        return menuBadges;
     }
 }
