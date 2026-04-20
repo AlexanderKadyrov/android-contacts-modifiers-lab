@@ -1,11 +1,28 @@
 package ru.yandex.practicum.contacts.presentation.sort;
 
 // класс UiState должен иметь package-private доступ
-public class SortUiState {
+
+class SortUiState {
 
     // сделайте поля isApplyEnable и newSelectedSortType приватными
-    public boolean isApplyEnable = false;
-    public String newSelectedSortType = null;
+    private boolean isApplyEnable = false;
+    private String newSelectedSortType = null;
 
     // реализуйте get и set методы для обоих полей
+
+    boolean isApplyEnable() {
+        return isApplyEnable;
+    }
+
+    String newSelectedSortType() {
+        return newSelectedSortType;
+    }
+
+    void setIsApplyEnable(boolean isApplyEnable) {
+        this.isApplyEnable = isApplyEnable;
+    }
+
+    void setNewSelectedSortType(String newSelectedSortType) {
+        this.newSelectedSortType = newSelectedSortType;
+    }
 }
